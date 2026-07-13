@@ -1,0 +1,63 @@
+<group name="local,">
+
+<!-- Rule 1: Windows – Obfuscated PowerShell execution -->
+<rule id="100010" level="12">
+  <if_group>windows</if_group>
+  <field name="win.system.eventID">^4104$</field>
+  <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(-enc\b|-encodedcommand|frombase64string|downloadstring|invoke-expression|iex\s*\(|net\.webclient|-w\s+hidden)</field>
+  <description>Suspicious PowerShell script block: obfuscation/download cradle pattern on $(win.system.computer)</description>
+  <mitre>
+    <id>T1059.001</id>
+  </mitre>
+  <group>powershell,windows,attack,</group>
+</rule>
+
+<!-- Rule 2: Windows – LSASS memory access (credential dumping) -->
+<rule id="100011" level="14">
+  <if_group>windows</if_group>
+  <field name="win.system.eventID">^10$</field>
+  <field name="win.eventdata.targetImage" type="pcre2">(?i)lsass\.exe</field>
+  <field name="win.eventdata.grantedAccess" type="pcre2">(?i)(0x1010|0x1410|0x1438|0x143a|0x1fffff)</field>
+  <description>Possible credential dumping: $(win.eventdata.sourceImage) requested suspicious access to LSASS</description>
+  <mitre>
+    <id>T1003.001</id>
+  </mitre>
+  <group>credential_access,windows,attack,</group>
+</rule>
+
+<!-- Rule 3: Linux – privilege escalation via sudoers/group modification -->
+<rule id="100012" level="12">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">^privilege_escalation$</field>
+  <description>Linux privilege escalation: sudoers/group file modified by uid $(audit.uid)</description>
+  <mitre>
+    <id>T1548.003</id>
+  </mitre>
+  <group>privilege_escalation,linux,attack,</group>
+</rule>
+
+<!-- Rule 4: Linux – privileged command execution by non-root user -->
+<rule id="100013" level="10">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">^priv_cmds$</field>
+  <field name="audit.uid" negate="yes">^0$</field>
+  <description>Non-root user $(audit.uid) executed a command with elevated (euid=0) privileges</description>
+  <mitre>
+    <id>T1548.003</id>
+  </mitre>
+  <group>privilege_escalation,linux,attack,</group>
+</rule>
+
+<!-- Rule 5: Windows – lateral movement via admin share access -->
+<rule id="100014" level="10">
+  <if_group>windows</if_group>
+  <field name="win.system.eventID">^5140$</field>
+  <field name="win.eventdata.shareName" type="pcre2">(?i)(admin\$|c\$|ipc\$)</field>
+  <description>Lateral movement indicator: access to administrative share $(win.eventdata.shareName) from $(win.eventdata.ipAddress)</description>
+  <mitre>
+    <id>T1021.002</id>
+  </mitre>
+  <group>lateral_movement,windows,attack,</group>
+</rule>
+
+</group>

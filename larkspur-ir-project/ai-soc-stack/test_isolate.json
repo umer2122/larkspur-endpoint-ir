@@ -1,0 +1,1 @@
+{"rule":{"id":"100014","description":"Lateral movement indicator"},"agent":{"id":"006","name":"Windows"},"full_log":"Unauthorized access detected: lateral movement via ADMIN$ share from malicious IP 192.168.56.113"}

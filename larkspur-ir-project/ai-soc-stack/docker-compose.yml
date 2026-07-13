@@ -1,0 +1,24 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    mem_limit: 1500m
+
+  triage-api:
+    build: ./triage-api
+    container_name: triage-api
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./audit-logs:/data
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
