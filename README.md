@@ -3,7 +3,7 @@
 MSc Cybersecurity coursework project: Wazuh SIEM detection engineering and a Dockerised AI-assisted remediation stack.
 
 ## Structure
-- `wazuh-rules/` custom detection rules (100010–100014)
+- `wazuh-rules/` custom detection rules (100010-100014)
 - `active-response/` Wazuh Active Response scripts (Linux) and WinRM-based isolation script (Windows)
 - `triage-api/` Flask + Ollama Dockerised AI triage and remediation automation
 - `docs/` architecture diagram and supporting documentation
